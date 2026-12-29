@@ -73,3 +73,4 @@ TELEPORA is not yet a production social network. First-party authentication, dur
 ## License
 
 To be determined by the project owner.
+<img width="563" height="408" alt="IMG_0383" src="https://github.com/user-attachments/assets/1bd494a8-f065-47d9-8b47-637e59a986bd" />
