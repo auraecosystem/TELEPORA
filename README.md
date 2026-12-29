@@ -1,3 +1,5 @@
+<img width="1536" height="1024" alt="7FF33EBD-1CCD-48CF-AB4E-5694C353A439" src="https://github.com/user-attachments/assets/62abadff-cf73-4b80-bba3-d20502475e1a" />
+
 # TELEPORA
 
 **Your world, in motion.** TELEPORA is a unified, mobile-first social platform for people, creators and communities.
