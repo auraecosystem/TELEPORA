@@ -1,4 +1,81 @@
-Let’s build TELEPORA as something bigger than another social network.
+All included. TELEPORA will be designed as a complete, extensible social technology ecosystem—not a conventional social-media clone.
+
+I’m starting with a local implementation that brings the full vision into one coherent product: social networking, communication, AI, communities, creator economy, digital identity, immersive experiences, developer ecosystem, interoperability and future extensions.
+
+The images will be treated as part of the product’s visual direction and interface assets, not merely illustrations in a proposal.
+
+The implementation will distinguish between working features, integration-ready foundations and future capabilities. We will not label a mockup as a functioning service.
+
+The first visual asset has been created. I’m using it as TELEPORA’s initial product concept artwork while building a separate responsive interface with real client-side interactions. The first build will be runnable locally and will include the complete feature map, even where backend services still need implementation.# TELEPORA v0.1 — Initial implementation
+
+The first implementation is ready.
+
+Project files
+
+TELEPORA local project
+
+Runnable source, documentation, tests and artwork · ZIP · 2.1 MB
+
+Ready
+
+Download TELEPORA v0.1
+
+Included files
+
+* index.html — social platform interface
+* styles.css — responsive visual system
+* app.js — interactive frontend
+* server.mjs — local development server
+* assets/telepora-vision-board.png — generated concept artwork
+* docs/PRODUCT-VISION.md — complete product direction
+* docs/ARCHITECTURE.md — architecture proposal
+* test/app.test.mjs — initial automated tests
+    View concept artwork
+
+What’s working now
+
+Feature	Status
+Responsive social interface	
+Local post creation	
+Reactions and saving	
+Comment interaction	
+Feed search	
+Light/dark appearance	
+AI assistant interface	
+Authentication and PostgreSQL	Planned
+Real-time messaging and video	Planned
+LMLM agent integration	Planned
+Creator economy and payments	Planned
+Developer ecosystem and extensions	Planned
+Spatial and immersive experiences	Planned
+
+Run locally
+
+Requirements: Node.js 20 or newer.
+
+cd TELEPORA
+npm start
+
+Open:
+
+http://localhost:4173
+
+Verification: 2 automated tests passed; JavaScript syntax checks passed; local HTTP and artwork delivery checks passed.
+
+Next engineering milestone
+
+Build TELEPORA Core v0.2:
+
+* First-party authentication and secure sessions.
+* PostgreSQL schema and migrations.
+* Persistent users, profiles and social relationships.
+* Posts, comments, reactions and feed APIs.
+* Media storage foundation.
+* Authorization, privacy and moderation foundations.
+
+The project remains local. No GitHub changes or external service connections have been made.
+
+The objective is not to ship nine disconnected feature demos. It is to build one coherent platform whose engines can grow into a complete social technology ecosystem.
 
 TELEPORA should not merely compete with Facebook, Instagram, TikTok, X, Snapchat, Discord, or WhatsApp. It should rethink what social media can become.
 
