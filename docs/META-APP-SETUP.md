@@ -10,15 +10,17 @@
 
 ## Select these use cases
 
-1. **Manage messaging & content on Instagram**
+1. **Manage everything on your Page**
+   - Connect eligible Facebook Pages for supported Page management and publishing workflows.
+2. **Manage messaging & content on Instagram**
    - Connect eligible professional Instagram accounts.
    - Add only the Instagram messaging/content permissions required by the features actually shipped.
-2. **Engage with customers on Messenger from Meta**
+3. **Engage with customers on Messenger from Meta**
    - Connect Facebook Pages and support Page messaging workflows.
-3. **Connect with customers through WhatsApp**
+4. **Connect with customers through WhatsApp**
    - Onboard WhatsApp Business Accounts and phone numbers.
    - Support business-initiated notifications only where policy and template requirements permit.
-4. **Facebook Login for Business**
+5. **Facebook Login for Business**
    - Business-owner authorization and Meta asset onboarding.
 
 Meta may show different compatible combinations in the current app creation flow. If the dashboard rejects a combination, create a separate provider app for the incompatible use case rather than forcing unrelated permissions into the same app.
