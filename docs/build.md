@@ -1,4 +1,63 @@
-All included. TELEPORA will be designed as a complete, extensible social technology ecosystem—not a conventional social-media clone.
+TELEPORA Core v0.3 — Connect Engine implemented
+
+I continued the implementation and added the first functional communication layer.
+
+New capabilities
+
+Feature	Status
+One-to-one conversations	
+Start conversations by username	
+Persistent message history	
+Send and receive messages	
+Message notifications	
+Mark notifications as read	
+Messaging interface	
+PostgreSQL Connect migration	
+Real-time WebSocket delivery	Planned
+Group messaging and calls	Planned
+End-to-end encryption	Planned
+
+The messaging interface is connected to the local API. Messages persist in the local store and conversation membership is checked before reading or sending.
+
+Updated project
+
+TELEPORA-Core-v0.3.zip
+
+Updated source archive · 2.13 MB
+
+Ready
+
+Download v0.3
+
+Run it
+
+cd TELEPORA
+npm start
+
+Open http://localhost:4173.
+
+For PostgreSQL, apply both migrations:
+
+psql "$DATABASE_URL" -f db/001_core.sql
+psql "$DATABASE_URL" -f db/002_connect.sql
+
+What comes next
+
+I recommend TELEPORA v0.4 — Intelligence & Community Engine:
+
+* LMLM-powered personal AI agents.
+* Community creation and membership.
+* Community discussions and moderation.
+* Intelligent discovery and search.
+* Personalized, user-controlled recommendations.
+* Agent permissions and user-controlled memory.
+
+Important: v0.3 is a local development foundation, not a production-secure messaging service. Real-time transport, end-to-end encryption and production deployment hardening remain outstanding.
+
+Remote GitHub repository: untouched.
+
+<img width="563" height="397" alt="IMG_0384" src="https://github.com/user-attachments/assets/948d3209-d8ee-44d0-9db6-3e5e226b26e8" />
+
 
 I’m starting with a local implementation that brings the full vision into one coherent product: social networking, communication, AI, communities, creator economy, digital identity, immersive experiences, developer ecosystem, interoperability and future extensions.
 
