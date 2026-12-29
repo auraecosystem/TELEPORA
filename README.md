@@ -1,38 +1,72 @@
 # TELEPORA
 
-**Your world, in motion.** TELEPORA is a mobile-first social platform concept for people, creators and communities.
+**Your world, in motion.** TELEPORA is a unified, mobile-first social platform for people, creators and communities.
 
-This repository is being built in public as a progressive product foundation. The current branch contains a dependency-free, responsive frontend prototype that can be opened directly in a browser.
+The repository contains a responsive browser prototype plus the first server-side foundation for Meta business integrations.
 
-## Current prototype
+## Current frontend prototype
 
 - Responsive social feed with For you, Following and Latest views
-- Story / Circles strip and creator suggestions
+- Circles / stories strip and creator suggestions
 - Post composer with local preview publishing
 - Like and save interactions persisted in browser local storage
 - Search across seeded posts
 - Profile, explore, community, inbox and notifications navigation shells
 - Light/dark appearance toggle
 - PWA manifest foundation
-- No external runtime dependencies
+- No frontend runtime dependencies
 
-## Run locally
+The current browser interactions are a prototype; local storage is not a production database.
 
-Open `index.html` in a browser, or serve the repository root with any static file server:
+## Meta integration foundation
+
+A Node.js API service provides:
+- Meta webhook subscription challenge verification
+- HMAC-SHA256 webhook signature verification against the raw request body
+- PostgreSQL persistence of verified webhook payloads before acknowledging delivery
+- A health endpoint
+
+Meta setup and selected use cases are documented in [docs/META-APP-SETUP.md](docs/META-APP-SETUP.md). The platform architecture is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Run the frontend
+
+Open `index.html` in a browser, or serve the repository root:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Then visit `http://localhost:4173`.
+Visit `http://localhost:4173`.
 
-## Important implementation boundary
+### Run the integration API
 
-This is a frontend prototype, not a production social network. Authentication, durable user accounts, media uploads, real-time messaging, moderation, notifications, APIs, database persistence, creator payouts and Web3 integrations are not yet connected. Demo content is illustrative. Browser local storage is used only for prototype interactions.
+Requirements: Node.js 22+ and PostgreSQL.
 
-## Product direction
+```bash
+cp .env.example .env
+# Set DATABASE_URL, META_APP_SECRET and META_WEBHOOK_VERIFY_TOKEN in .env
+psql "$DATABASE_URL" -f db/001_meta_webhook_events.sql
+npm install
+npm test
+npm run start:api
+```
 
-See [docs/PRODUCT.md](docs/PRODUCT.md) for the proposed product architecture, phased roadmap, security principles and acceptance criteria.
+Health check: `GET http://localhost:8787/healthz`
+
+Meta webhook callback: `https://YOUR_API_HOST/webhooks/meta`
+
+Do not commit `.env`, Meta App Secrets, access tokens, database credentials or production webhook payloads.
+
+## Product architecture and delivery plan
+
+See:
+- [docs/PRODUCT.md](docs/PRODUCT.md) — product thesis, feature domains, security principles and roadmap
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system boundaries and service topology
+- [docs/META-APP-SETUP.md](docs/META-APP-SETUP.md) — Meta app use cases, dashboard setup and webhook contract
+
+## Implementation boundary
+
+TELEPORA is not yet a production social network. First-party authentication, durable user/profile/post storage, media upload processing, real-time messaging, moderation workflows, notifications, creator payouts, Meta OAuth token storage and background webhook processing remain future implementation work. The Meta app itself must be created by an authorized administrator in Meta for Developers; this repository does not create or configure an external Meta account.
 
 ## License
 
