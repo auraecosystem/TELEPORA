@@ -6,6 +6,19 @@ import { Pool } from 'pg';
 import { handleCoreApi } from './server/core-api.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+// Load a local .env file without overriding variables injected by the runtime.
+try {
+  const envText = await readFile(join(root, '.env'), 'utf8');
+  for (const line of envText.split(/\r?\n/)) {
+    const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/.exec(line);
+    if (match && process.env[match[1]] === undefined) {
+      let value = match[2];
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
+      process.env[match[1]] = value;
+    }
+  }
+} catch (error) { if (error.code !== 'ENOENT') throw error; }
+
 const port = Number(process.env.PORT || 4173);
 const databaseUrl = process.env.DATABASE_URL;
 const pool = databaseUrl ? new Pool({ connectionString: databaseUrl, max: 10, connectionTimeoutMillis: 5000, idleTimeoutMillis: 30000 }) : null;
