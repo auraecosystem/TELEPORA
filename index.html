@@ -1,71 +1,85 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0d12">
-  <meta name="description" content="TELEPORA — a new home for people, ideas and creators.">
-  <title>TELEPORA — Your world, in motion</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080d20" />
+  <meta name="description" content="TELEPORA — Beyond Social. Beyond Connection." />
+  <title>TELEPORA — Beyond Social</title>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
-      <a class="wordmark" href="#" aria-label="TELEPORA home"><span class="mark">T</span><span>telepora<span class="wordmark-dot">.</span></span></a>
-      <div class="side-label">YOUR SPACE</div>
-      <nav class="primary-nav" aria-label="Main navigation">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-        <button class="nav-item" data-view="explore"><span class="nav-icon">⌕</span><span>Explore</span></button>
-        <button class="nav-item" data-view="communities"><span class="nav-icon">◈</span><span>Communities</span><span class="nav-pill">NEW</span></button>
-        <button class="nav-item" data-view="messages"><span class="nav-icon">↗</span><span>Messages</span><span class="unread-dot"></span></button>
-        <button class="nav-item" data-view="notifications"><span class="nav-icon">♧</span><span>Notifications</span></button>
-        <button class="nav-item" data-view="saved"><span class="nav-icon">◇</span><span>Saved</span></button>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="TELEPORA home"><span class="brand-mark">∞</span><span><b>TELEPORA</b><small>Connect · Create · Belong</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home" data-view="Home"><span>⌂</span>Home</a>
+        <a class="nav-link" href="#explore" data-view="Explore"><span>⌕</span>Explore</a>
+        <a class="nav-link" href="#communities" data-view="Communities"><span>◎</span>Communities</a>
+        <a class="nav-link" href="#messages" data-view="Messages"><span>▣</span>Messages <em>12</em></a>
+        <a class="nav-link" href="#notifications" data-view="Notifications"><span>♧</span>Notifications <em>8</em></a>
+        <a class="nav-link" href="#create" data-view="Create"><span>✦</span>Create</a>
+        <a class="nav-link" href="#marketplace" data-view="Marketplace"><span>▤</span>Marketplace</a>
+        <a class="nav-link" href="#events" data-view="Events"><span>▦</span>Events</a>
+        <a class="nav-link" href="#intelligence" data-view="AI Assistant"><span>✧</span>AI Assistant</a>
+        <a class="nav-link" href="#developer" data-view="Developer Hub"><span>⌘</span>Developer Hub</a>
       </nav>
-      <div class="side-label side-label-lower">CREATE & CONNECT</div>
-      <button class="nav-item" data-action="create"><span class="nav-icon">＋</span><span>Create post</span></button>
-      <button class="nav-item" data-view="profile"><span class="nav-icon">◎</span><span>Your profile</span></button>
       <div class="sidebar-bottom">
-        <div class="upgrade-card"><span class="sparkle">✳</span><strong>Make more happen.</strong><p>Unlock creator tools and deeper insights.</p><button data-action="upgrade">Explore TELEPORA Pro <span>↗</span></button></div>
-        <button class="profile-mini" data-view="profile"><span class="avatar avatar-me">K</span><span><strong>Kubu Lee</strong><small>@kubulee</small></span><span class="more">···</span></button>
+        <div class="premium-card"><span class="premium-icon">✹</span><b>TELEPORA Plus</b><p>More room to create, connect and build.</p><a href="#economy">Explore membership →</a></div>
+        <div class="profile-mini"><div class="avatar avatar-me">KL</div><div><b>Your profile</b><small>Personal workspace</small></div><button class="icon-button" aria-label="Profile menu">···</button></div>
       </div>
     </aside>
 
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-brand" data-view="home"><span class="mark">T</span> telepora<span class="wordmark-dot">.</span></button>
-        <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search people, ideas, communities..." autocomplete="off"><kbd>⌘ K</kbd></label>
-        <div class="top-actions"><button class="icon-button" data-action="theme" aria-label="Toggle theme">☼</button><button class="icon-button top-create" data-action="create" aria-label="Create post">＋</button><button class="top-avatar" data-view="profile">K</button></div>
-      </header>
+    <main class="main-content" id="home">
+      <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button><label class="search"><span>⌕</span><input id="searchInput" placeholder="Search people, ideas, communities…" /></label><div class="top-actions"><button class="icon-button" title="Explore the world">◎</button><button class="icon-button" id="themeToggle" title="Toggle appearance">◐</button><button class="profile-chip"><span class="avatar avatar-me">KL</span><span><b>KUBU LEE</b><small>@kubu_lee</small></span><span>⌄</span></button></div></header>
 
-      <div class="content-wrap">
-        <section class="feed-column" id="mainContent">
-          <div class="welcome-row"><div><div class="eyebrow">MONDAY, DECEMBER 29</div><h1>Your world, <span>in motion.</span></h1><p class="subheading">A little inspiration for the timeline.</p></div><button class="compose-button" data-action="create">＋ <span>Create</span></button></div>
-          <section class="stories-section">
-            <div class="section-heading"><h2>Circles</h2><button class="text-button" data-view="explore">Discover more <span>↗</span></button></div>
-            <div class="stories" id="stories"></div>
-          </section>
-          <div class="feed-toolbar"><div class="feed-tabs"><button class="feed-tab selected" data-feed="for-you">For you</button><button class="feed-tab" data-feed="following">Following</button><button class="feed-tab" data-feed="latest">Latest</button></div><button class="filter-button" data-action="filter">☷ <span>Filters</span></button></div>
-          <div id="feedPosts" class="posts"></div>
+      <section class="hero panel">
+        <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> A NEW DIGITAL SOCIAL UNIVERSE</div><h1>Beyond Social.<br><span>Beyond Connection.</span></h1><p>One digital universe. Unlimited ways to connect, create, collaborate and belong.</p><div class="hero-actions"><a class="button primary" href="#ecosystem">Explore the ecosystem <span>↗</span></a><a class="button ghost" href="#vision">Discover the vision</a></div><div class="hero-stats"><div><b>01</b><small>One connected identity</small></div><div><b>∞</b><small>Ways to experience</small></div><div><b>YOU</b><small>In control</small></div></div></div>
+        <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">∞</div><span class="orbit-label label-one">SOCIAL</span><span class="orbit-label label-two">INTELLIGENCE</span><span class="orbit-label label-three">CREATION</span><span class="orbit-label label-four">COMMUNITY</span></div>
+      </section>
+
+      <section class="concept-gallery panel" id="concept-art"><div class="concept-copy"><span class="eyebrow">THE VISUAL NORTH STAR</span><h2>One universe.<br>Infinite possibilities.</h2><p>Our first TELEPORA concept artwork brings the connected social experience, AI assistant, communities, creator tools and future-facing ecosystem into one visual direction.</p><a class="text-link" href="/assets/telepora-vision-board.png" target="_blank" rel="noopener">Open concept artwork ↗</a></div><img src="/assets/telepora-vision-board.png" alt="TELEPORA futuristic social platform concept artwork showing a unified dashboard, AI assistant, communities, feed and ecosystem features" loading="lazy" /></section>
+
+      <section class="story-row" aria-label="Explore experiences"><div class="section-heading"><div><span class="eyebrow">YOUR WORLD, IN MOTION</span><h2>Discover experiences</h2></div><a href="#explore" class="text-link">Explore all ↗</a></div><div class="story-list"><button class="story create-story"><span class="story-ring">＋</span><b>Create a story</b></button><button class="story story-ai"><span class="story-ring">✧</span><b>AI & Ideas</b></button><button class="story story-world"><span class="story-ring">◉</span><b>Digital worlds</b></button><button class="story story-creator"><span class="story-ring">✦</span><b>Creators</b></button><button class="story story-community"><span class="story-ring">◎</span><b>Communities</b></button><button class="story story-live"><span class="story-ring">●</span><b>Live now</b></button></div></section>
+
+      <div class="content-grid">
+        <section class="feed-column">
+          <section class="composer panel" id="create"><div class="composer-top"><div class="avatar avatar-me">KL</div><input id="postInput" placeholder="What would you like to share with your world?" /></div><div class="composer-bottom"><div class="composer-tools"><button data-compose="Media">▧ <span>Media</span></button><button data-compose="Live">◉ <span>Go live</span></button><button data-compose="Event">▦ <span>Event</span></button><button data-compose="Poll">☷ <span>Poll</span></button></div><button class="button primary post-button" id="publishButton">Publish ↗</button></div><p class="composer-note">Your content. Your audience. Your sharing controls.</p></section>
+
+          <div class="feed-toolbar"><div><span class="eyebrow">THE SOCIAL STREAM</span><h2>Your living feed</h2></div><select id="feedMode" aria-label="Feed mode"><option value="For you">For you</option><option value="Following">Following</option><option value="Latest">Latest</option><option value="Communities">Communities</option></select></div>
+          <div id="feed" class="feed-list">
+            <article class="post panel" data-search="telepora future social platform community digital world"><div class="post-head"><div class="avatar avatar-me">KL</div><div class="post-author"><b>KUBU LEE <span class="verified">✓</span></b><small>@kubu_lee · 2h · Public</small></div><button class="icon-button more-button" aria-label="Post options">···</button></div><p class="post-copy">Welcome to <b>TELEPORA</b> — a new kind of social universe. Connect, share, create and explore a smarter digital world. The future is something we build together. <span class="accent-text">✦</span></p><div class="post-art"><div class="art-grid"></div><span class="art-kicker">THE NEXT CHAPTER STARTS HERE</span><strong>BEYOND<br>SOCIAL.</strong><span class="art-sub">A universe of people, ideas and possibilities.</span><span class="art-orb">∞</span></div><div class="post-metrics"><span>✦ <b class="reaction-count">1.2k</b> reactions</span><span>245 comments · 188 shares</span></div><div class="post-actions"><button class="react-button">♡ <span>Like</span></button><button class="comment-button">▢ <span>Comment</span></button><button class="share-button">↗ <span>Share</span></button><button class="save-button">⌑ <span>Save</span></button></div><div class="comment-box hidden"><input placeholder="Write a thoughtful comment…" /><button class="button small primary">Send</button></div></article>
+            <article class="post panel" data-search="ai agents lmlm nexus intelligent collaboration"><div class="post-head"><div class="avatar avatar-ai">✧</div><div class="post-author"><b>TELEPORA INTELLIGENCE <span class="verified">✓</span></b><small>@telepora.ai · 5h · Product update</small></div><button class="icon-button more-button">···</button></div><p class="post-copy">What if your AI could help you discover the right people, organize your ideas and turn a conversation into a project? Meet the direction behind <b>TELEPORA Intelligence</b>.</p><div class="ai-post-art"><span class="ai-orb">✧</span><div><small>YOUR PERSONAL INTELLIGENCE LAYER</small><strong>Think together.<br>Make more possible.</strong><p>Human-led · AI-assisted · User-controlled</p></div></div><div class="post-metrics"><span>✦ <b>842</b> reactions</span><span>96 comments · 54 shares</span></div><div class="post-actions"><button class="react-button">♡ <span>Like</span></button><button class="comment-button">▢ <span>Comment</span></button><button class="share-button">↗ <span>Share</span></button><button class="save-button">⌑ <span>Save</span></button></div><div class="comment-box hidden"><input placeholder="Write a thoughtful comment…" /><button class="button small primary">Send</button></div></article>
+          </div>
         </section>
 
         <aside class="right-rail">
-          <section class="rail-card profile-card"><div class="rail-card-head"><span>YOUR CORNER</span><button class="dots-button">···</button></div><div class="profile-cover"></div><div class="rail-profile"><span class="avatar avatar-me large">K</span><div><strong>Kubu Lee</strong><small>@kubulee · Creator</small></div><button class="edit-profile" data-view="profile">Edit</button></div><p class="profile-bio">Building at the intersection of AI, software and the next web. Curious by default. ✳</p><div class="profile-stats"><div><strong>128</strong><small>Posts</small></div><div><strong>2.4k</strong><small>Followers</small></div><div><strong>486</strong><small>Following</small></div></div></section>
-          <section class="rail-card"><div class="rail-card-head"><span>PEOPLE TO KNOW</span><button class="text-button" data-view="explore">See all</button></div><div id="suggestions" class="suggestions"></div></section>
-          <section class="rail-card trend-card"><div class="rail-card-head"><span>HAPPENING NOW</span><span class="live-indicator">LIVE</span></div><div class="trend"><small>TECH · TRENDING</small><strong>#OpenSourceAI</strong><span>8.2k conversations</span></div><div class="trend"><small>CREATORS · POPULAR</small><strong>Build in public</strong><span>2.1k conversations</span></div><div class="trend"><small>COMMUNITY · RISING</small><strong>#FutureOfTheWeb</strong><span>984 conversations</span></div></section>
-          <footer class="rail-footer">About · Guidelines · Privacy · Terms<br>© 2026 TELEPORA · Built for what's next.</footer>
+          <section class="ai-card panel" id="intelligence"><div class="rail-heading"><span class="ai-symbol">✧</span><div><b>TELEPORA Intelligence</b><small>Your AI, your direction</small></div><span class="status-pill">CONCEPT</span></div><div class="ai-greeting"><div class="bot-face">◉</div><p><b>Hello, explorer.</b><br>What would you like to make possible today?</p></div><div class="quick-prompts"><button data-prompt="Help me discover relevant communities">Discover communities <span>↗</span></button><button data-prompt="Help me shape an idea into a project">Develop an idea <span>↗</span></button><button data-prompt="Summarize my social activity">Summarize activity <span>↗</span></button></div><div class="ai-input"><input id="aiInput" placeholder="Ask your assistant…" /><button id="aiSend" aria-label="Send prompt">↑</button></div><p class="tiny-note" id="aiResponse">Demo interface — AI services are not connected yet.</p></section>
+
+          <section class="rail-section panel" id="communities"><div class="section-heading compact"><div><span class="eyebrow">FIND YOUR PEOPLE</span><h3>Communities</h3></div><a class="text-link" href="#explore">All ↗</a></div><a class="community-item" href="#community-ai"><span class="community-icon purple">✧</span><span><b>AI Innovators</b><small>Ideas shaping tomorrow</small></span><strong>24.5k</strong></a><a class="community-item" href="#community-dev"><span class="community-icon blue">⌘</span><span><b>Builders & Developers</b><small>Build the next thing</small></span><strong>18.2k</strong></a><a class="community-item" href="#community-world"><span class="community-icon green">◎</span><span><b>Future Worlds</b><small>Spatial and immersive tech</small></span><strong>9.8k</strong></a><a class="community-item" href="#community-creators"><span class="community-icon orange">✦</span><span><b>Creator Universe</b><small>Make. Share. Grow.</small></span><strong>12.1k</strong></a></section>
+
+          <section class="rail-section panel" id="ecosystem"><div class="section-heading compact"><div><span class="eyebrow">BUILT TO EXPAND</span><h3>The ecosystem</h3></div></div><div class="ecosystem-grid"><a href="#social"><span>◎</span><b>Social</b></a><a href="#connect"><span>▣</span><b>Connect</b></a><a href="#ai"><span>✧</span><b>Intelligence</b></a><a href="#world"><span>◉</span><b>Worlds</b></a><a href="#media"><span>▧</span><b>Media</b></a><a href="#economy"><span>◇</span><b>Economy</b></a><a href="#identity"><span>◈</span><b>Identity</b></a><a href="#developer"><span>⌘</span><b>Developers</b></a></div></section>
+
+          <section class="future-card" id="vision"><span class="eyebrow">THE FUTURE IS OPEN</span><h3>Build what comes next.</h3><p>Experiences, agents and extensions created by a global developer community.</p><a href="#developer" class="button light">Explore developer hub ↗</a></section>
         </aside>
       </div>
+
+      <section class="capabilities" id="features"><div class="section-heading"><div><span class="eyebrow">ONE PLATFORM. MANY HORIZONS.</span><h2>The TELEPORA universe</h2><p>Independent engines, one coherent experience.</p></div></div><div class="capability-grid">
+        <a class="capability-card" href="#social"><span class="cap-icon purple">◎</span><small>01 / CONNECTION</small><h3>Social Engine</h3><p>Profiles, relationships, feeds, discovery, reactions and social knowledge.</p><span class="card-arrow">↗</span></a>
+        <a class="capability-card" href="#connect"><span class="cap-icon blue">▣</span><small>02 / COMMUNICATION</small><h3>Connect Engine</h3><p>Messaging, group spaces, voice, video, presence and translation.</p><span class="card-arrow">↗</span></a>
+        <a class="capability-card" href="#ai"><span class="cap-icon cyan">✧</span><small>03 / INTELLIGENCE</small><h3>Intelligence Engine</h3><p>LMLM, personal agents, search, assistance and explainable discovery.</p><span class="card-arrow">↗</span></a>
+        <a class="capability-card" href="#world"><span class="cap-icon green">◉</span><small>04 / COMMUNITY</small><h3>Community Engine</h3><p>Groups, events, governance, shared knowledge and community tools.</p><span class="card-arrow">↗</span></a>
+        <a class="capability-card" href="#media"><span class="cap-icon pink">▧</span><small>05 / EXPRESSION</small><h3>Media Engine</h3><p>Stories, images, video, live experiences and creative publishing.</p><span class="card-arrow">↗</span></a>
+        <a class="capability-card" href="#economy"><span class="cap-icon gold">◇</span><small>06 / VALUE</small><h3>Economy Engine</h3><p>Creator tools, commerce, memberships, licensing and digital ownership.</p><span class="card-arrow">↗</span></a>
+        <a class="capability-card" href="#identity"><span class="cap-icon violet">◈</span><small>07 / SOVEREIGNTY</small><h3>Identity Engine</h3><p>Portable identity, credentials, privacy and user-controlled data.</p><span class="card-arrow">↗</span></a>
+        <a class="capability-card" href="#developer"><span class="cap-icon orange">⌘</span><small>08 / EXTENSIBILITY</small><h3>Developer Engine</h3><p>Open APIs, SDKs, app directory, integrations and agent extensions.</p><span class="card-arrow">↗</span></a>
+        <a class="capability-card" href="#spatial"><span class="cap-icon aqua">⌗</span><small>09 / IMMERSION</small><h3>Spatial Engine</h3><p>AR, virtual environments, wearables and shared spatial experiences.</p><span class="card-arrow">↗</span></a>
+      </div></section>
+
+      <footer class="footer"><a class="footer-brand" href="#home"><span>∞</span> TELEPORA</a><p>Beyond Social. Beyond Connection.</p><div><a href="#vision">Our vision</a><a href="#features">Capabilities</a><a href="#developer">Developers</a><a href="#privacy">Privacy principles</a></div><small>Local product prototype · v0.1.0 · Not connected to production services</small></footer>
     </main>
   </div>
-
-  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="home">⌂<small>Home</small></button><button data-view="explore">⌕<small>Explore</small></button><button class="mobile-plus" data-action="create">＋</button><button data-view="messages">↗<small>Inbox</small></button><button data-view="profile">◎<small>Profile</small></button></nav>
-
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">MAKE SOMETHING</div><h2 id="modalTitle">Create a post</h2></div><button class="close-modal" data-action="close-modal" aria-label="Close">×</button></div><form id="postForm"><label class="composer-label" for="postText">What's on your mind?</label><textarea id="postText" maxlength="1000" placeholder="Share an idea, a moment, or something you're building..." required></textarea><div class="composer-tools"><span>✳ Your voice. Your space.</span><span id="charCount">0 / 1000</span></div><div class="modal-bottom"><span class="privacy-note">◉ Everyone can see this post</span><button class="primary-button" type="submit">Publish post <span>↗</span></button></div></form></section></div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="./app.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
