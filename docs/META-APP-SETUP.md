@@ -20,8 +20,9 @@
 4. **Connect with customers through WhatsApp**
    - Onboard WhatsApp Business Accounts and phone numbers.
    - Support business-initiated notifications only where policy and template requirements permit.
-5. **Facebook Login for Business**
-   - Business-owner authorization and Meta asset onboarding.
+## Business authorization
+
+Configure **Facebook Login for Business** for business-owner authorization and Meta asset onboarding. Treat this as the authorization product/flow in the dashboard, not as a guaranteed separately selectable use-case tile.
 
 Meta may show different compatible combinations in the current app creation flow. If the dashboard rejects a combination, create a separate provider app for the incompatible use case rather than forcing unrelated permissions into the same app.
 
