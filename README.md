@@ -1,73 +1,73 @@
 # TELEPORA
 
-**Your world, in motion.** TELEPORA is a unified, mobile-first social platform for people, creators and communities.
+**Beyond Social. Beyond Connection.**
 
-The repository contains a responsive browser prototype plus the first server-side foundation for Meta business integrations.
+TELEPORA is a modular social technology ecosystem for people, creators, communities, developers and user-authorized AI experiences.
 
-## Current frontend prototype
+## Current engineering status
 
-- Responsive social feed with For you, Following and Latest views
-- Circles / stories strip and creator suggestions
-- Post composer with local preview publishing
-- Like and save interactions persisted in browser local storage
-- Search across seeded posts
-- Profile, explore, community, inbox and notifications navigation shells
-- Light/dark appearance toggle
-- PWA manifest foundation
-- No frontend runtime dependencies
+This branch introduces the **Trusted Core v0.2** backend foundation. It is not yet a production launch and the existing browser interface still uses local demo interactions.
 
-The current browser interactions are a prototype; local storage is not a production database.
+Implemented in this branch:
+- PostgreSQL schema for users, profiles, sessions, follows, posts, comments, reactions, bookmarks, reports and audit events.
+- Account registration and login with salted scrypt password hashes.
+- Opaque database-backed sessions, HttpOnly cookies and session-bound CSRF tokens.
+- Rate-limited authentication routes and parameterized database queries.
+- Authenticated post publishing, visibility-aware feed reads, profile reads and follow/unfollow endpoints.
+- Local static frontend and API served from one Node.js process.
+- Unit tests for password hashing and opaque session tokens.
 
-## Meta integration foundation
+Not yet implemented: email verification/recovery, MFA/passkeys, media upload, realtime messaging, community features, live LMLM inference, creator payouts, blockchain, production deployment and distributed rate limiting. The UI is not yet wired to the new API.
 
-A Node.js API service provides:
-- Meta webhook subscription challenge verification
-- HMAC-SHA256 webhook signature verification against the raw request body
-- PostgreSQL persistence of verified webhook payloads before acknowledging delivery
-- A health endpoint
+## Requirements
 
-Meta setup and selected use cases are documented in [docs/META-APP-SETUP.md](docs/META-APP-SETUP.md). The platform architecture is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Node.js 20+
+- PostgreSQL 15+
 
-### Run the frontend
+## Run locally
 
-Open `index.html` in a browser, or serve the repository root:
+1. Copy .env.example to .env and configure DATABASE_URL.
+2. Install dependencies: npm install.
+3. Apply the trusted-core migration:
 
-```bash
-python3 -m http.server 4173
-```
+   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/002_trusted_core.sql
 
-Visit `http://localhost:4173`.
+4. Start: npm start
+5. Open http://localhost:4173.
+6. Verify API/database readiness at http://localhost:4173/healthz.
 
-### Run the integration API
+The frontend can still be opened without a database, but API routes return 503 until DATABASE_URL is configured and migrations are applied.
 
-Requirements: Node.js 22+ and PostgreSQL.
+## API routes
 
-```bash
-cp .env.example .env
-# Set DATABASE_URL, META_APP_SECRET and META_WEBHOOK_VERIFY_TOKEN in .env
-psql "$DATABASE_URL" -f db/001_meta_webhook_events.sql
-npm install
-npm test
-npm run start:api
-```
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/me
+- POST /api/auth/logout
+- GET /api/feed?limit=20
+- POST /api/posts
+- GET /api/profiles/:username
+- POST /api/users/:username/follow
+- DELETE /api/users/:username/follow
 
-Health check: `GET http://localhost:8787/healthz`
+Protected mutations require the telepora_csrf cookie value in the X-CSRF-Token header. See docs/TRUSTED-CORE-v0.2.md for request shapes and security boundaries.
 
-Meta webhook callback: `https://YOUR_API_HOST/webhooks/meta`
+## Verification
 
-Do not commit `.env`, Meta App Secrets, access tokens, database credentials or production webhook payloads.
+- npm run check — JavaScript syntax checks.
+- npm test — automated unit and prototype tests.
 
-## Product architecture and delivery plan
+## Repository map
 
-See:
-- [docs/PRODUCT.md](docs/PRODUCT.md) — product thesis, feature domains, security principles and roadmap
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system boundaries and service topology
-- [docs/META-APP-SETUP.md](docs/META-APP-SETUP.md) — Meta app use cases, dashboard setup and webhook contract
+- index.html, styles.css, app.js — responsive product prototype.
+- server.mjs — static server and API entry point.
+- server/core-api.mjs — trusted-core HTTP routes.
+- server/security.mjs — password/session cryptographic helpers.
+- server/index.mjs — separate Meta webhook integration service.
+- db/ — PostgreSQL migrations.
+- docs/ — product, architecture and implementation notes.
+- test/ — Node.js test suite.
 
-## Implementation boundary
+## Security boundary
 
-TELEPORA is not yet a production social network. First-party authentication, durable user/profile/post storage, media upload processing, real-time messaging, moderation workflows, notifications, creator payouts, Meta OAuth token storage and background webhook processing remain future implementation work. The Meta app itself must be created by an authorized administrator in Meta for Developers; this repository does not create or configure an external Meta account.
-
-## License
-
-To be determined by the project owner.
+This is an initial implementation foundation, not a production security certification. Before public launch, complete email verification and recovery, MFA/passkeys, distributed abuse controls, privacy/access-control integration tests, dependency auditing, managed secrets, backups and restore drills, observability, deployment hardening and an independent security review. Do not expose this service publicly before those controls are completed.
