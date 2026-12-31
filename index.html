@@ -88,6 +88,12 @@
     <div class="connect-layout"><div class="connect-list" id="conversationList" aria-label="Conversations"></div><section class="connect-thread"><div class="connect-messages" id="messageList"><p class="empty-state">Choose a conversation to view messages.</p></div><form id="sendMessageForm" class="connect-compose"><input id="messageInput" maxlength="4000" placeholder="Write a message…" required disabled /><button class="button primary" type="submit" disabled id="sendMessageButton">Send</button></form></section></div>
   </dialog>
 
+  <dialog class="auth-dialog panel notification-dialog" id="notificationsDialog" aria-labelledby="notificationsTitle">
+    <div class="auth-dialog-head"><div><span class="eyebrow">YOUR ACTIVITY</span><h2 id="notificationsTitle">Notifications</h2></div><button class="icon-button" id="notificationsClose" type="button" aria-label="Close notifications">×</button></div>
+    <div class="notification-toolbar"><span id="notificationStatus">Recent activity</span><button class="button small ghost" id="notificationsRead" type="button">Mark all read</button></div>
+    <div class="notification-list" id="notificationsList"><p class="empty-state">Sign in to see your notifications.</p></div>
+  </dialog>
+
   <dialog class="auth-dialog panel" id="authDialog" aria-labelledby="authTitle">
     <div class="auth-dialog-head"><div><span class="eyebrow">YOUR DIGITAL UNIVERSE</span><h2 id="authTitle">Welcome back</h2></div><button class="icon-button" id="authClose" type="button" aria-label="Close sign in">×</button></div>
     <form id="authForm">
