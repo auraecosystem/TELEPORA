@@ -16,7 +16,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Check JavaScript syntax
-        run: node --check app.js
+        run: |
+          node --check app.js
+          node --check social-dashboard.js
+          node --check server.mjs
       - name: Validate web manifest
         run: python -m json.tool manifest.webmanifest > /dev/null
       - name: Check patch whitespace

@@ -14,6 +14,7 @@
       <a class="brand" href="#home" aria-label="TELEPORA home"><span class="brand-mark">∞</span><span><b>TELEPORA</b><small>Connect · Create · Belong</small></span></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link active" href="#home" data-view="Home"><span>⌂</span>Home</a>
+        <a class="nav-link" href="/social.html"><span>✦</span>Social feed</a>
         <a class="nav-link" href="#explore" data-view="Explore"><span>⌕</span>Explore</a>
         <a class="nav-link" href="#communities" data-view="Communities"><span>◎</span>Communities</a>
         <a class="nav-link" href="#messages" data-view="Messages"><span>▣</span>Messages <em>12</em></a>
@@ -25,13 +26,14 @@
         <a class="nav-link" href="#developer" data-view="Developer Hub"><span>⌘</span>Developer Hub</a>
       </nav>
       <div class="sidebar-bottom">
+        <div class="profile-actions"><button class="button small primary" id="authButton" type="button">Sign in / Join</button><button class="button small hidden" id="logoutButton" type="button">Sign out</button></div>
         <div class="premium-card"><span class="premium-icon">✹</span><b>TELEPORA Plus</b><p>More room to create, connect and build.</p><a href="#economy">Explore membership →</a></div>
         <div class="profile-mini"><div class="avatar avatar-me">KL</div><div><b>Your profile</b><small>Personal workspace</small></div><button class="icon-button" aria-label="Profile menu">···</button></div>
       </div>
     </aside>
 
     <main class="main-content" id="home">
-      <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button><label class="search"><span>⌕</span><input id="searchInput" placeholder="Search people, ideas, communities…" /></label><div class="top-actions"><button class="icon-button" title="Explore the world">◎</button><button class="icon-button" id="themeToggle" title="Toggle appearance">◐</button><button class="profile-chip"><span class="avatar avatar-me">KL</span><span><b>KUBU LEE</b><small>@kubu_lee</small></span><span>⌄</span></button></div></header>
+      <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button><label class="search"><span>⌕</span><input id="searchInput" placeholder="Search people, ideas, communities…" /></label><div class="top-actions"><button class="icon-button" title="Explore the world">◎</button><button class="icon-button" id="themeToggle" title="Toggle appearance">◐</button><button class="profile-chip" type="button"><span class="avatar avatar-me">KL</span><span><b>KUBU LEE</b><small>@kubu_lee</small></span><span>⌄</span></button></div></header>
 
       <section class="hero panel">
         <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> A NEW DIGITAL SOCIAL UNIVERSE</div><h1>Beyond Social.<br><span>Beyond Connection.</span></h1><p>One digital universe. Unlimited ways to connect, create, collaborate and belong.</p><div class="hero-actions"><a class="button primary" href="#ecosystem">Explore the ecosystem <span>↗</span></a><a class="button ghost" href="#vision">Discover the vision</a></div><div class="hero-stats"><div><b>01</b><small>One connected identity</small></div><div><b>∞</b><small>Ways to experience</small></div><div><b>YOU</b><small>In control</small></div></div></div>
@@ -79,6 +81,45 @@
       <footer class="footer"><a class="footer-brand" href="#home"><span>∞</span> TELEPORA</a><p>Beyond Social. Beyond Connection.</p><div><a href="#vision">Our vision</a><a href="#features">Capabilities</a><a href="#developer">Developers</a><a href="#privacy">Privacy principles</a></div><small>Local product prototype · v0.1.0 · Not connected to production services</small></footer>
     </main>
   </div>
+
+  <dialog class="auth-dialog panel connect-dialog" id="messagesDialog" aria-labelledby="messagesTitle">
+    <div class="auth-dialog-head"><div><span class="eyebrow">TELEPORA CONNECT</span><h2 id="messagesTitle">Your conversations</h2></div><button class="icon-button" id="messagesClose" type="button" aria-label="Close messages">×</button></div>
+    <form id="startConversationForm" class="connect-start"><label class="auth-field">Start a conversation<input id="conversationUsername" placeholder="Enter a TELEPORA username" minlength="3" maxlength="24" required /></label><button class="button primary" type="submit">Start ↗</button></form>
+    <p class="tiny-note" id="connectStatus">Sign in to view and send messages.</p>
+    <div class="connect-layout"><div class="connect-list" id="conversationList" aria-label="Conversations"></div><section class="connect-thread"><div class="connect-messages" id="messageList"><p class="empty-state">Choose a conversation to view messages.</p></div><form id="sendMessageForm" class="connect-compose"><input id="messageInput" maxlength="4000" placeholder="Write a message…" required disabled /><button class="button primary" type="submit" disabled id="sendMessageButton">Send</button></form></section></div>
+  </dialog>
+
+  <dialog class="auth-dialog panel profile-dialog" id="profileDialog" aria-labelledby="profileTitle">
+    <div class="auth-dialog-head"><div><span class="eyebrow">YOUR IDENTITY</span><h2 id="profileTitle">Edit profile</h2></div><button class="icon-button" id="profileClose" type="button" aria-label="Close profile editor">×</button></div>
+    <form id="profileForm">
+      <label class="auth-field">Display name<input id="profileDisplayName" maxlength="60" minlength="1" required /></label>
+      <label class="auth-field">Bio<textarea id="profileBio" maxlength="280" rows="4" placeholder="Tell your world a little about you…"></textarea></label>
+      <p class="auth-error" id="profileError" role="alert"></p>
+      <button class="button primary auth-submit" id="profileSave" type="submit">Save profile</button>
+    </form>
+    <p class="tiny-note">Your profile changes are saved to your TELEPORA account.</p>
+  </dialog>
+
+  <dialog class="auth-dialog panel notification-dialog" id="notificationsDialog" aria-labelledby="notificationsTitle">
+    <div class="auth-dialog-head"><div><span class="eyebrow">YOUR ACTIVITY</span><h2 id="notificationsTitle">Notifications</h2></div><button class="icon-button" id="notificationsClose" type="button" aria-label="Close notifications">×</button></div>
+    <div class="notification-toolbar"><span id="notificationStatus">Recent activity</span><button class="button small ghost" id="notificationsRead" type="button">Mark all read</button></div>
+    <div class="notification-list" id="notificationsList"><p class="empty-state">Sign in to see your notifications.</p></div>
+  </dialog>
+
+  <dialog class="auth-dialog panel" id="authDialog" aria-labelledby="authTitle">
+    <div class="auth-dialog-head"><div><span class="eyebrow">YOUR DIGITAL UNIVERSE</span><h2 id="authTitle">Welcome back</h2></div><button class="icon-button" id="authClose" type="button" aria-label="Close sign in">×</button></div>
+    <form id="authForm">
+      <input type="hidden" id="authMode" value="login" />
+      <label class="auth-field hidden" id="displayNameField">Display name<input id="authDisplayName" maxlength="60" autocomplete="name" /></label>
+      <label class="auth-field hidden" id="usernameField">Username<input id="authUsername" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" autocomplete="username" /></label>
+      <label class="auth-field">Email<input id="authEmail" type="email" required autocomplete="email" /></label>
+      <label class="auth-field">Password<input id="authPassword" type="password" minlength="10" maxlength="128" required autocomplete="current-password" /></label>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <button class="button primary auth-submit" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <p class="auth-switch-copy">New to TELEPORA? <button id="authSwitch" type="button">Create an account</button></p>
+    <p class="tiny-note">Local development build. Passwords are hashed and sessions are stored server-side.</p>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="/app.js"></script>
 </body>

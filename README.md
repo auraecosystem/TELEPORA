@@ -1,12 +1,13 @@
-# TELEPORA
+# TELEPORA — Beyond Social. Beyond Connection.
 
-**Beyond Social. Beyond Connection.**
+TELEPORA is a future-oriented social technology platform. This repository contains the local Core v0.2 implementation: a responsive social interface, first-party authentication, persistent accounts, posts, reactions, comments, follows, direct messaging, message notifications, and PostgreSQL migrations.
 
-TELEPORA is a modular social technology ecosystem for people, creators, communities, developers and user-authorized AI experiences.
+## Requirements
+- Node.js 20+
+- No external services required for local mode
+- PostgreSQL 14+ is optional for database mode
 
-## Current engineering status
-
-This branch introduces the **Trusted Core v0.2** backend foundation. It is not yet a production launch and the existing browser interface still uses local demo interactions.
+## Run locally
 
 Implemented in this branch:
 - PostgreSQL schema for users, profiles, sessions, follows, posts, comments, reactions, bookmarks, reports and audit events.
@@ -17,57 +18,59 @@ Implemented in this branch:
 - Local static frontend and API served from one Node.js process.
 - Unit tests for password hashing and opaque session tokens.
 
-Not yet implemented: email verification/recovery, MFA/passkeys, media upload, realtime messaging, community features, live LMLM inference, creator payouts, blockchain, production deployment and distributed rate limiting. The UI is not yet wired to the new API.
+Open http://localhost:4173. The default local mode stores data in `data/telepora.local.json`; that file is created automatically and should be kept private. It is a single-process development store, not a horizontally scalable production database.
 
-## Requirements
+## PostgreSQL mode
 
-- Node.js 20+
-- PostgreSQL 15+
+Install the optional PostgreSQL driver and create a database:
 
-## Run locally
+```bash
+npm install
+createdb telepora
+psql "$DATABASE_URL" -f db/001_core.sql
+psql "$DATABASE_URL" -f db/002_connect.sql
+```
 
-1. Copy .env.example to .env and configure DATABASE_URL.
-2. Install dependencies: npm install.
-3. Apply the trusted-core migration:
+Set `DATABASE_URL` in the process environment and start the server. For a local non-TLS database, set `PGSSL=disable`.
 
-   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/002_trusted_core.sql
+## Implemented API
 
-4. Start: npm start
-5. Open http://localhost:4173.
-6. Verify API/database readiness at http://localhost:4173/healthz.
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/health` | Health and storage mode |
+| POST | `/api/auth/register` | Create account and session |
+| POST | `/api/auth/login` | Authenticate and create session |
+| POST | `/api/auth/logout` | Revoke current session |
+| GET | `/api/auth/me` | Current authenticated user |
+| GET | `/api/posts` | Recent public posts and own posts |
+| POST | `/api/posts` | Publish a post (authenticated) |
+| POST | `/api/posts/:id/reaction` | Toggle a reaction |
+| POST | `/api/posts/:id/comments` | Add a comment |
+| POST/DELETE | `/api/users/:id/follow` | Follow or unfollow |
+| PATCH | `/api/profile` | Update display name and bio |
+| POST | `/api/conversations` | Create or retrieve a one-to-one conversation by username |
+| GET | `/api/conversations` | List the authenticated user's conversations |
+| GET/POST | `/api/conversations/:id/messages` | Read or send conversation messages |
+| GET | `/api/notifications` | List message notifications |
+| POST | `/api/notifications/read` | Mark notifications as read |
 
-The frontend can still be opened without a database, but API routes return 503 until DATABASE_URL is configured and migrations are applied.
+## Security foundations
 
-## API routes
+- Passwords use Node.js scrypt with per-password random salts.
+- Session tokens are random, HttpOnly, SameSite=Strict cookies; only token hashes are persisted.
+- Mutating requests reject cross-origin browser requests.
+- API request bodies have a 32 KiB limit; registration and login are rate-limited.
+- SQL statements are parameterized and database constraints enforce key invariants.
+- Secrets and the local data file must never be committed.
 
-- POST /api/auth/register
-- POST /api/auth/login
-- GET /api/auth/me
-- POST /api/auth/logout
-- GET /api/feed?limit=20
-- POST /api/posts
-- GET /api/profiles/:username
-- POST /api/users/:username/follow
-- DELETE /api/users/:username/follow
+Before public production deployment, add email verification, password reset, MFA/passkeys, robust distributed rate limiting, audit logs, content/report moderation, visibility-aware feed authorization, CSRF tokens for any cross-site auth requirement, database backups, observability, object storage, and a security review. The local JSON adapter is for development only.
 
-Protected mutations require the telepora_csrf cookie value in the X-CSRF-Token header. See docs/TRUSTED-CORE-v0.2.md for request shapes and security boundaries.
+## Product engines
 
-## Verification
+Social · Connect · Intelligence · Community · Media · Economy · Identity · Developer · Spatial.
 
-- npm run check — JavaScript syntax checks.
-- npm test — automated unit and prototype tests.
+Direct one-to-one messaging and message notifications are implemented as request/response APIs; WebSocket delivery, group messaging, calls, media transfer, external network adapters, payments, spatial interfaces and developer app marketplace remain roadmap/integration foundations; no third-party service is contacted by this local build.
 
-## Repository map
+## Current release boundary
 
-- index.html, styles.css, app.js — responsive product prototype.
-- server.mjs — static server and API entry point.
-- server/core-api.mjs — trusted-core HTTP routes.
-- server/security.mjs — password/session cryptographic helpers.
-- server/index.mjs — separate Meta webhook integration service.
-- db/ — PostgreSQL migrations.
-- docs/ — product, architecture and implementation notes.
-- test/ — Node.js test suite.
-
-## Security boundary
-
-This is an initial implementation foundation, not a production security certification. Before public launch, complete email verification and recovery, MFA/passkeys, distributed abuse controls, privacy/access-control integration tests, dependency auditing, managed secrets, backups and restore drills, observability, deployment hardening and an independent security review. Do not expose this service publicly before those controls are completed.
+Core v0.3 is a local engineering foundation, not a public production launch. The PostgreSQL adapter is implemented but requires the optional `pg` package and a database provisioned by the operator. The local JSON adapter is the zero-configuration default. No external Meta, AI, payment, messaging or storage provider is contacted.
