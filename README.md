@@ -9,9 +9,14 @@ TELEPORA is a future-oriented social technology platform. This repository contai
 
 ## Run locally
 
-```bash
-npm start
-```
+Implemented in this branch:
+- PostgreSQL schema for users, profiles, sessions, follows, posts, comments, reactions, bookmarks, reports and audit events.
+- Account registration and login with salted scrypt password hashes.
+- Opaque database-backed sessions, HttpOnly cookies and session-bound CSRF tokens.
+- Rate-limited authentication routes and parameterized database queries.
+- Authenticated post publishing, visibility-aware feed reads, profile reads and follow/unfollow endpoints.
+- Local static frontend and API served from one Node.js process.
+- Unit tests for password hashing and opaque session tokens.
 
 Open http://localhost:4173. The default local mode stores data in `data/telepora.local.json`; that file is created automatically and should be kept private. It is a single-process development store, not a horizontally scalable production database.
 

@@ -326,3 +326,8 @@ My recommendation is yes. That could turn TELEPORA from a social media product i
 19
 
 19
+
+
+## Repository verification note — trusted-core branch baseline
+
+A fresh source-tree inspection of the GitHub main branch found the Meta webhook service and its event migration, but did not find the previously referenced core and Connect migrations (db/001_core.sql, db/002_connect.sql), message API routes, or realtime transport implementation. The v0.3 section above therefore describes a separate local build/archive and is not evidence that those capabilities are present in the current GitHub source tree. The trusted-core v0.2 branch adds the first verified PostgreSQL identity/social schema and API foundation; it does not claim to implement messaging. The web interface remains a local demo and is not yet connected to these API routes.

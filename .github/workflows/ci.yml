@@ -2,7 +2,7 @@ name: TELEPORA CI
 
 on:
   push:
-    branches: ["main", "feature/**"]
+    branches: ["main", "feat/**", "feature/**"]
   pull_request:
     branches: ["main"]
 
@@ -12,6 +12,22 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: telepora
+          POSTGRES_PASSWORD: telepora_test
+          POSTGRES_DB: telepora_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U telepora -d telepora_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://telepora:telepora_test@localhost:5432/telepora_test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -20,4 +36,6 @@ jobs:
         with:
           node-version: 22
       - run: npm install --ignore-scripts
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/002_trusted_core.sql
+      - run: npm run check
       - run: npm test
