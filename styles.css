@@ -8,3 +8,103 @@
 /* TELEPORA Core authentication */
 .hidden{display:none!important}.profile-actions{display:flex;gap:8px;margin:0 0 12px}.auth-dialog{width:min(440px,calc(100vw - 32px));border:1px solid rgba(130,145,255,.35);border-radius:22px;padding:26px;color:var(--text,#f4f5ff);background:#10162d;box-shadow:0 24px 90px rgba(0,0,0,.55)}.auth-dialog::backdrop{background:rgba(2,5,18,.78);backdrop-filter:blur(8px)}.auth-dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.auth-dialog-head h2{margin:5px 0 0;font-size:1.6rem}.auth-field{display:grid;gap:7px;margin:13px 0;color:#cbd2f4;font-size:.85rem}.auth-field input{width:100%;box-sizing:border-box;border:1px solid rgba(150,165,255,.25);border-radius:11px;background:#080e22;color:#fff;padding:12px 13px;font:inherit;outline:none}.auth-field input:focus{border-color:#8b69ff;box-shadow:0 0 0 3px rgba(139,105,255,.15)}.auth-submit{width:100%;margin-top:8px}.auth-error{color:#ff8eaa;min-height:1.2em;font-size:.85rem}.auth-switch-copy{font-size:.88rem;color:#b9c2e7;text-align:center}.auth-switch-copy button{border:0;background:none;color:#9b8aff;font:inherit;font-weight:700;cursor:pointer}.empty-state{padding:26px;text-align:center;color:#aeb9e4}.profile-chip{cursor:pointer}
 .connect-dialog{width:min(760px,calc(100vw - 28px));max-width:760px}.connect-start{display:flex;align-items:end;gap:12px;margin:12px 0}.connect-start .auth-field{flex:1}.connect-layout{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px;min-height:340px}.connect-list,.connect-thread{border:1px solid var(--line,rgba(130,150,220,.2));border-radius:14px;padding:10px;min-width:0}.conversation-item{display:flex;flex-direction:column;gap:3px;width:100%;padding:10px;border:0;border-radius:10px;background:transparent;color:inherit;text-align:left;cursor:pointer}.conversation-item.active,.conversation-item:hover{background:rgba(75,105,220,.16)}.conversation-item small,.conversation-item span,.message-bubble small{font-size:11px;opacity:.7}.conversation-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.connect-thread{display:flex;flex-direction:column}.connect-messages{display:flex;flex:1;flex-direction:column;gap:10px;max-height:340px;overflow:auto;padding:5px}.message-bubble{align-self:flex-start;max-width:85%;padding:10px 12px;border-radius:12px;background:rgba(110,130,190,.14);overflow-wrap:anywhere}.message-bubble.mine{align-self:flex-end;background:rgba(75,100,235,.24)}.message-bubble p{margin:5px 0 0;white-space:pre-wrap}.connect-compose{display:flex;gap:8px;margin-top:10px}.connect-compose input{flex:1;min-width:0}.connect-compose button:disabled,.connect-compose input:disabled{opacity:.5}@media(max-width:600px){.connect-layout{grid-template-columns:1fr}.connect-list{max-height:130px;overflow:auto}.connect-dialog{padding:16px}.connect-start{align-items:stretch;flex-direction:column}}
+
+
+/* ─────────────────────────────────────────────────────────────
+   TELEPORA / SPACEGRAM shared visual system — graphite + signal lime
+   Existing page structure and API behaviour are intentionally preserved.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --bg: #0d0d12;
+  --panel: #15151d;
+  --panel2: #1b1b25;
+  --line: #292934;
+  --text: #f5f4f8;
+  --muted: #9393a3;
+  --soft: #c4c3ce;
+  --accent: #c7f36b;
+  --accent-2: #a9df45;
+  --purple: #a99aff;
+  --blue: #a99aff;
+  --cyan: #c7f36b;
+  --radius: 14px;
+  font-family: "DM Sans", sans-serif;
+}
+body { background: var(--bg); color: var(--text); }
+.sidebar { background: var(--bg); border-right-color: var(--line); }
+.brand-mark { color: var(--accent); text-shadow: 0 0 24px #c7f36b55; }
+.brand b { letter-spacing: -.7px; }
+.brand small, .profile-mini small { color: var(--muted); }
+.nav-link { color: #a5a4b1; border-radius: 10px; }
+.nav-link > span { color: #9998a7; }
+.nav-link:hover, .nav-link.active { background: var(--panel2); color: var(--text); }
+.nav-link.active > span { color: var(--accent); }
+.nav-link em { background: #2a3320; color: var(--accent); }
+.premium-card { border-color: #343b2a; background: linear-gradient(145deg,#20251b,#17191a); }
+.premium-icon { color: var(--accent); }
+.premium-card p { color: var(--muted); }
+.premium-card a { color: var(--accent); }
+.avatar { border-color: var(--panel); background: linear-gradient(135deg,#c7f36b,#a99aff); color: #17151e; }
+.avatar-me { background: linear-gradient(135deg,#c7f36b,#a99aff); }
+.main-content { max-width: 1600px; }
+.topbar { border-bottom: 1px solid var(--line); }
+.search { border-color: var(--line); background: var(--panel); color: var(--muted); }
+.search input { color: var(--text); }
+.icon-button { color: var(--soft); }
+.profile-chip { border-color: var(--line); background: var(--panel); }
+.panel { background: var(--panel); border-color: var(--line); box-shadow: var(--shadow,0 18px 55px #0005); border-radius: 14px; }
+.hero { background: linear-gradient(115deg,#171922 0%,#20251b 58%,#27243a 100%); }
+.hero:before { background: radial-gradient(circle,#c7f36b20,transparent 67%); }
+.hero h1 span { background: linear-gradient(90deg,var(--accent),#a99aff); background-clip: text; }
+.hero-copy > p { color: var(--soft); }
+.eyebrow { color: #a4a393; }
+.live-dot { background: var(--accent); box-shadow: 0 0 10px #c7f36b; }
+.button.primary { background: var(--accent); color: #171b10; box-shadow: 0 8px 24px #c7f36b22; }
+.button.ghost { background: #ffffff08; border-color: var(--line); color: var(--soft); }
+.hero-stats b { color: var(--text); }
+.hero-stats small { color: var(--muted); }
+.orbit { border-color: #c7f36b35; }
+.orbit-b { border-color: #a99aff45; }
+.orbit-core { color: var(--accent); text-shadow: 0 0 30px #c7f36b66,0 0 65px #a99aff44; }
+.orbit-label { color: var(--soft); background: #171922; border-color: var(--line); }
+.concept-gallery { background: linear-gradient(145deg,#15151d,#1b1b25); }
+.story-ring { border-color: var(--accent); }
+.story b { color: var(--soft); }
+.story-list { scrollbar-color: #41414d transparent; }
+.composer { background: var(--panel); border-color: var(--line); }
+.composer input { color: var(--text); }
+.composer-tools button { color: var(--muted); }
+.post { background: var(--panel); border-color: var(--line); }
+.post-author b, .post-author strong { color: var(--text); }
+.post-author small { color: var(--muted); }
+.post-copy { color: #d1d0d9; }
+.post-metrics { color: var(--muted); }
+.post-actions { border-top-color: var(--line); }
+.post-actions button { color: #a5a4b1; }
+.post-actions button:hover, .post-actions .save-button.saved { color: var(--accent); }
+.react-button.liked { color: #ff8298 !important; }
+.text-link { color: var(--accent); }
+.capability-card, .rail-section { background: var(--panel); border-color: var(--line); }
+.capability-card:hover { border-color: #657b3b; }
+.capability-card h3, .rail-section h3 { color: var(--text); }
+.capability-card p, .rail-section p { color: var(--muted); }
+.community-item { border-color: var(--line); }
+.community-item strong { color: var(--accent); }
+.future-card { background: linear-gradient(145deg,#20251b,#17191a); border-color: #343b2a; }
+.future-card h3 { color: var(--text); }
+.future-card p { color: var(--soft); }
+.button.light { background: var(--accent); color: #171b10; }
+.footer { border-top-color: var(--line); color: var(--muted); }
+.dialog, dialog { background: var(--panel); color: var(--text); border-color: var(--line); }
+input, textarea, select { accent-color: var(--accent); }
+:focus-visible { outline-color: var(--accent); }
+@media (max-width: 760px) {
+  .sidebar { background: #0d0d12f5; }
+  .main-content { padding-left: 17px; padding-right: 17px; }
+  .hero { padding: 27px 22px; }
+  .hero-orbit { opacity: .35; right: -75px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
