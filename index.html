@@ -89,6 +89,17 @@
     <div class="connect-layout"><div class="connect-list" id="conversationList" aria-label="Conversations"></div><section class="connect-thread"><div class="connect-messages" id="messageList"><p class="empty-state">Choose a conversation to view messages.</p></div><form id="sendMessageForm" class="connect-compose"><input id="messageInput" maxlength="4000" placeholder="Write a message…" required disabled /><button class="button primary" type="submit" disabled id="sendMessageButton">Send</button></form></section></div>
   </dialog>
 
+  <dialog class="auth-dialog panel profile-dialog" id="profileDialog" aria-labelledby="profileTitle">
+    <div class="auth-dialog-head"><div><span class="eyebrow">YOUR IDENTITY</span><h2 id="profileTitle">Edit profile</h2></div><button class="icon-button" id="profileClose" type="button" aria-label="Close profile editor">×</button></div>
+    <form id="profileForm">
+      <label class="auth-field">Display name<input id="profileDisplayName" maxlength="60" minlength="1" required /></label>
+      <label class="auth-field">Bio<textarea id="profileBio" maxlength="280" rows="4" placeholder="Tell your world a little about you…"></textarea></label>
+      <p class="auth-error" id="profileError" role="alert"></p>
+      <button class="button primary auth-submit" id="profileSave" type="submit">Save profile</button>
+    </form>
+    <p class="tiny-note">Your profile changes are saved to your TELEPORA account.</p>
+  </dialog>
+
   <dialog class="auth-dialog panel notification-dialog" id="notificationsDialog" aria-labelledby="notificationsTitle">
     <div class="auth-dialog-head"><div><span class="eyebrow">YOUR ACTIVITY</span><h2 id="notificationsTitle">Notifications</h2></div><button class="icon-button" id="notificationsClose" type="button" aria-label="Close notifications">×</button></div>
     <div class="notification-toolbar"><span id="notificationStatus">Recent activity</span><button class="button small ghost" id="notificationsRead" type="button">Mark all read</button></div>
