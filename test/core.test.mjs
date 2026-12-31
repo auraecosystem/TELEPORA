@@ -43,3 +43,13 @@ test('Connect API creates private conversations, sends messages and notifies rec
   r=await fetch(`${base}/api/notifications/read`,{method:'POST',headers:{'content-type':'application/json',cookie:bob.cookie},body:'{}'});assert.equal((await r.json()).updated,1);
   r=await fetch(`${base}/api/conversations/${conversation.id}/messages`,{headers:{cookie:'telepora_session=invalid'}});assert.equal(r.status,401);
 });
+
+test('Profile editor updates display name and bio for the authenticated account', async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'telepora-profile-'));const port=await freePort();const running=await startServer(port,join(dir,'store.json'));t.after(async()=>{await stop(running.child);await rm(dir,{recursive:true,force:true});});
+  const response=await fetch(`${running.base}/api/auth/register`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'profile@example.test',username:'profile_user',displayName:'Profile User',password:'correct-horse-battery'})});
+  assert.equal(response.status,201);const cookie=response.headers.get('set-cookie').split(';')[0];
+  const updated=await fetch(`${running.base}/api/profile`,{method:'PATCH',headers:{'content-type':'application/json',cookie},body:JSON.stringify({displayName:'Profile Builder',bio:'Building a connected digital universe.'})});
+  assert.equal(updated.status,200);const user=(await updated.json()).user;assert.equal(user.displayName,'Profile Builder');assert.equal(user.bio,'Building a connected digital universe.');assert.equal('passwordHash' in user,false);
+  const invalid=await fetch(`${running.base}/api/profile`,{method:'PATCH',headers:{'content-type':'application/json',cookie},body:JSON.stringify({bio:'x'.repeat(281)})});
+  assert.equal(invalid.status,400);
+});
