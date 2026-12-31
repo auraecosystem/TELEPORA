@@ -31,6 +31,10 @@ The notification dialog displays the actor, activity type, timestamp and unread 
 - Notification reads and updates are scoped to the current user.
 - The UI escapes user-controlled strings before inserting message and notification markup.
 
+## Profile editor
+
+The profile dialog updates the signed-in user's display name and bio through `PATCH /api/profile`. The server validates the display name (1–60 characters) and bio (up to 280 characters), then returns the safe public user object. The browser updates its identity labels from that response.
+
 ## Remaining work
 
 Push notification delivery, event-stream notification updates, notification preferences, pagination, group conversations, attachments, and browser-level interaction tests remain follow-up work. Do not describe the current four-second message refresh as realtime push.
